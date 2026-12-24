@@ -1,0 +1,5 @@
+Contact: https://github.com/gamal215/mihbara/security/advisories/new
+Expires: 2027-12-24T00:00:00.000Z
+Preferred-Languages: ar, en
+Canonical: https://gamal215.github.io/mihbara/.well-known/security.txt
+Policy: https://gamal215.github.io/mihbara/contact.html
