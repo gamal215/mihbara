@@ -628,3 +628,13 @@ h1,h2,h3{text-wrap:balance}
 .bias-box p{font-size:.96rem;line-height:1.95;margin:0 0 8px;color:var(--ink-2)}
 .bias-box p:last-child{margin:0}
 .bias-box b{color:var(--terra);font-weight:700}
+
+/* ---------- منشورات ---------- */
+.pub-list{list-style:none;padding:0;margin:14px 0 8px}
+.pub-list li{border-top:1px solid var(--line);padding:14px 0}
+.pub-list li:last-child{border-bottom:1px solid var(--line)}
+.pub-date{margin:0;font-size:.82rem;color:var(--muted)}
+.pub-line{margin:4px 0 0;font-size:1.05rem;line-height:1.9}
+.pub-note{margin:6px 0 0;font-size:.94rem;color:var(--ink-2);line-height:1.9}
+.pub-link{margin:8px 0 0;font-size:.92rem}
+.pub-wait{color:var(--muted)}
