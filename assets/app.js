@@ -52,6 +52,82 @@
 
 })();
 
+/* random reading pick from the published article index */
+(function(){
+  var button = document.getElementById('random-read');
+  var result = document.getElementById('random-read-result');
+  if (!button || !result) return;
+  var entries = null;
+  var busy = false;
+  var english = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+
+  function clearResult(){
+    while (result.firstChild) result.removeChild(result.firstChild);
+  }
+  function say(text){
+    clearResult();
+    result.textContent = text;
+  }
+  function show(entry){
+    clearResult();
+    var category = document.createElement('span');
+    category.className = 'category';
+    category.textContent = [entry.s, entry.k].filter(function(value){ return !!value; }).join(' · ');
+    var link = document.createElement('a');
+    link.href = (english ? '../' : '') + entry.u;
+    link.textContent = entry.t;
+    result.appendChild(category);
+    result.appendChild(link);
+    if (typeof entry.d === 'string' && entry.d.trim()) {
+      var summary = document.createElement('p');
+      summary.className = 'summary';
+      summary.textContent = entry.d;
+      result.appendChild(summary);
+    }
+  }
+  function choose(){
+    var route = english ? /^en\/articles\/[a-z0-9-]+\.html$/ : /^articles\/[a-z0-9-]+\.html$/;
+    var articles = entries.filter(function(entry){
+      return entry && typeof entry.t === 'string' && typeof entry.u === 'string' && route.test(entry.u);
+    });
+    if (!articles.length) { say('لا توجد نصوص متاحة الآن.'); return; }
+    var previous = button.getAttribute('data-last-url');
+    var choices = articles.filter(function(entry){ return entry.u !== previous; });
+    if (!choices.length) choices = articles;
+    var entry = choices[Math.floor(Math.random() * choices.length)];
+    button.setAttribute('data-last-url', entry.u);
+    show(entry);
+  }
+  function loadAndChoose(){
+    if (entries) { choose(); return; }
+    if (busy) return;
+    busy = true;
+    button.disabled = true;
+    say('جارٍ اختيار نص…');
+    var request = new XMLHttpRequest();
+    request.open('GET', english ? '../search-index.json' : 'search-index.json', true);
+    request.onload = function(){
+      busy = false;
+      button.disabled = false;
+      if (request.status < 200 || request.status >= 300) { say('تعذّر تحميل الأرشيف الآن.'); return; }
+      try {
+        var parsed = JSON.parse(request.responseText);
+        entries = Array.isArray(parsed) ? parsed : [];
+      } catch (error) {
+        entries = [];
+      }
+      choose();
+    };
+    request.onerror = function(){
+      busy = false;
+      button.disabled = false;
+      say('تعذّر تحميل الأرشيف الآن.');
+    };
+    request.send();
+  }
+  button.addEventListener('click', loadAndChoose);
+})();
+
 /* submission form: Web3Forms AJAX when a key is configured, otherwise a prepared mailto */
 (function(){
   var f=document.getElementById('sub-form'); if(!f) return;
